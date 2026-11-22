@@ -166,7 +166,7 @@
     let h = head(y, m);
     h += `<div class="grid3">${stat('KPI capai (≥100%)', `${sc.good} / ${sc.total}`, { level: 'good', sub: 'hijau' })}${stat('Hampir (80 - 99%)', `${sc.warn} / ${sc.total}`, { level: 'warn', sub: 'kuning' })}${stat('Bawah 80%', `${sc.bad} / ${sc.total}`, { level: 'bad', sub: sc.na ? `merah · ${sc.na} tiada data` : 'merah' })}</div>`;
     h += `<div class="grp-line">${sc.groups.map(g => `<span>${esc(g.title.replace(/^\d+\.\s*/, ''))} <b>${g.rows.filter(r => r.level === 'good').length}/${g.rows.length}</b></span>`).join('')}</div>`;
-    h += sec('Lead & Walk-in bulan ini', 'Phone + Repair + CC, 4 outlet');
+    h += sec('Lead & Walk-in bulan ini', 'Phone + Repair + CC, 4 outlet + lead HQ');
     const lead = R('leads'), walk = R('walkin'), conv = R('conversion');
     h += `<div class="grid3">${stat('WhatsApp lead', N(lead.actual), { level: lead.level, pill: pill(lead), bar: bar(lead), sub: `Plan <b>${N(lead.target)}</b> · ${gap(lead)}` })}
       ${stat('Walk-in', N(walk.actual), { level: walk.level, pill: pill(walk), bar: bar(walk), sub: `Plan <b>${N(walk.target)}</b> · ${gap(walk)}` })}
@@ -186,7 +186,7 @@
     h += `<div class="grid4">${[[tc, 'Total content'], [pv, 'Views per post'], [tv, 'Views akaun TikTok'], [av, 'Total view semua platform']].map(([r, l]) => stat(l, r.actual == null ? '-' : r.id === 'totalContent' ? N(r.actual) : short(r.actual), { level: r.level, pill: pill(r), bar: bar(r), sub: `Target ${short(r.target)} · ${momR(r)} vs ${MON[d.pm - 1]}` })).join('')}</div>`;
     h += sec('Dapatan automatik', 'butiran di tab Dapatan');
     h += findingsList(f);
-    h += noteP('Kiraan KPI ikut Peta Sumber Data seksyen 6 (sasaran berkuat kuasa report Sept 2026). Lead & Walk-in ikut Plan Sales; HQ dan Others tidak masuk Total. Bahagian Lead/Walk-in tidak dicampur dengan content atau view.');
+    h += noteP('Kiraan KPI ikut Peta Sumber Data seksyen 6 (sasaran berkuat kuasa report Sept 2026). Lead & Walk-in ikut Plan Sales; Lead HQ (Online Postage, Buyback) masuk Total company; Others tidak masuk Total. Bahagian Lead/Walk-in tidak dicampur dengan content atau view.');
     return h;
   }
   function findingsList(f) {
@@ -235,9 +235,9 @@
     }
     h += sec('Segmen berasingan');
     const sg = lc.segments;
-    h += table(['Segmen (tidak dicampur dalam Total)', 'Lead', 'Walk-in', 'Plan'], [
-      tr(['HQ Online Postage', N(sg.hqOnline), '-', '-']), tr(['HQ Buyback', N(sg.hqBuyback), '-', '-']), tr(['Others (outlet, luar Phone / Repair / CC)', N(sg.othersLead), N(sg.othersWalk), '-'])]);
-    h += noteP('Baris Plan penuh: peratus Plan suku tahun yang sudah dicapai setakat bulan ini (tanpa warna kerana suku tahun belum tamat). Lead dan walk-in dikira pada Phone, Repair dan CC sahaja, jumlah 4 outlet. Lead-to-Walk-in = Walk-in ÷ Lead (tidak diwarnakan); Repair boleh melebihi 100% kerana ramai pelanggan repair walk-in terus tanpa WhatsApp. Content dan platform di tab lain.');
+    h += table(['Segmen', 'Lead', 'Walk-in', 'Status'], [
+      tr(['HQ Online Postage (dalam Phone)', N(sg.hqOnline), '-', 'Masuk Total']), tr(['HQ Buyback (dalam CC)', N(sg.hqBuyback), '-', 'Masuk Total']), tr(['Others (outlet, luar Phone / Repair / CC)', N(sg.othersLead), N(sg.othersWalk), 'Tidak masuk Total'])]);
+    h += noteP('Baris Plan penuh: peratus Plan suku tahun yang sudah dicapai setakat bulan ini (tanpa warna kerana suku tahun belum tamat). Lead dan walk-in dikira pada Phone, Repair dan CC sahaja: jumlah 4 outlet + lead HQ (Online Postage dalam Phone, Buyback dalam CC; HQ tiada walk-in). Lead-to-Walk-in = Walk-in ÷ Lead (tidak diwarnakan); Repair boleh melebihi 100% kerana ramai pelanggan repair walk-in terus tanpa WhatsApp. Content dan platform di tab lain.');
     return h;
   }
 
@@ -289,7 +289,7 @@
     if (!s.adsLoaded || !s.hasMeta || !s.hasGoogle) h += `<div class="warn-box">${!s.adsLoaded ? 'Sheet Iklan Mirror belum boleh dibaca (buka sheet dan klik "Allow access" untuk IMPORTRANGE).' : `Data ${!s.hasMeta ? 'Meta Ads' : ''}${!s.hasMeta && !s.hasGoogle ? ' dan ' : ''}${!s.hasGoogle ? 'Google Ads/GBP' : ''} bulan ini belum ada dalam tracker.`} Angka di bawah hanya dari sumber yang ada.</div>`;
     h += sec(`Dari Klik ke Lead ke Walk-in, ${monLabel(y, m)}`, 'Semua sumber: Linktree, Meta Ads, Google');
     h += `<div class="flow">${stat('Klik ke WhatsApp outlet', N(t.wa), { sub: `Linktree ${N(t.ltWa)} · Meta ${N(t.meta)} · GBP chat ${N(t.gbp)}` })}<div class="arrow"><b>${P(t.leadPerClick)}</b>→<small>jadi lead</small></div>
-      ${stat('WhatsApp lead', N(t.lead), { sub: 'Phone + Repair + CC, 4 outlet' })}<div class="arrow"><b>${P(t.l2w)}</b>→<small>datang</small></div>
+      ${stat('WhatsApp lead', N(t.lead), { sub: 'Phone + Repair + CC, 4 outlet (tanpa HQ)' })}<div class="arrow"><b>${P(t.l2w)}</b>→<small>datang</small></div>
       ${stat('Walk-in', N(t.walk), { level: 'good', sub: `${P(t.walkPerClick)} daripada klik WhatsApp` })}</div>`;
     h += `<div class="grid4">${stat('Call ke outlet', N(t.call), { sub: 'Google Ads call click + GBP call' })}${stat('Klik arah ke outlet', N(t.dir), { sub: 'Google Ads + GBP + Linktree lokasi' })}${stat('Semua tindakan hubungi / datang', N(t.all), { sub: 'WhatsApp + call + arah' })}${stat('Walk-in ÷ semua tindakan', P(t.walkPerAll), { sub: `${N(t.walk)} ÷ ${N(t.all)}` })}</div>`;
     h += sec('Tindakan ikut sumber', `${MON[m - 1]} lawan ${MON[pm - 1]}`);
@@ -370,7 +370,7 @@
     const waSum = k => waRows.some(r => r[k] != null) ? waRows.reduce((a, r) => a + (r[k] || 0), 0) : null;
     h += table(['Klik', MON[pm - 1], MON[m - 1], 'MoM', 'Sasaran', 'Ach', `Lead direkod ${MON[m - 1]}`], [
       ...L.clicks.map(r => tr([esc(r.label), N(r.prev), N(r.actual), momR(r), r.target == null ? '-' : N(r.target), r.target == null ? '-' : pill(r, 0), recLead(r)])),
-      tr(['<b>Jumlah WhatsApp</b>', N(waSum('prev')), N(waSum('actual')), mom(KR.change(waSum('actual'), waSum('prev'))), '6,000*', pill(KR.kpiRow({ actual: L.clicks.filter(r => KR.OUT.includes(r.key)).reduce((a, r) => a + (r.actual || 0), 0), target: 6000 }), 0), N(lc.lead.total + (lc.hq.online || 0) + (lc.hq.buyback || 0))], 'tot')]);
+      tr(['<b>Jumlah WhatsApp</b>', N(waSum('prev')), N(waSum('actual')), mom(KR.change(waSum('actual'), waSum('prev'))), '6,000*', pill(KR.kpiRow({ actual: L.clicks.filter(r => KR.OUT.includes(r.key)).reduce((a, r) => a + (r.actual || 0), 0), target: 6000 }), 0), N(lc.lead.total)], 'tot')]);
     h += noteP('Platform dari CONTENT SUBMIT (tab Tiktok, Facebook, Instagram, Youtube, Threads, Telegram); Total view semua platform = TikTok + FB + IG + YT + Threads + Telegram (Threads & Telegram data mula Okt 2026), followers = jumlah hujung bulan; klik dari REPORT CONTENT DATA (LINKTREE). * Sasaran WhatsApp 1,500 setiap outlet (4 outlet sahaja; HQ tiada sasaran), Ach pada 4 outlet. Lead direkod datang daripada semua sumber, jadi tidak dibahagi dengan klik. CTR YouTube bulanan = purata CTR harian. Lost follower / subscriber: turun = hijau.');
     // Trend setiap platform (halaman 15 - 19)
     h += sec('Trend platform', `${y} lawan ${y - 1}`);

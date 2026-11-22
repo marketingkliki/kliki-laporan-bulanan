@@ -56,7 +56,8 @@
   // CTR Action = unique click ÷ unique view × 100
   function ctrAction(lt) { if (!lt) return null; if (lt.uniqueClick != null && lt.uniqueClicks) return 100 * lt.uniqueClick / lt.uniqueClicks; return lt.ctrAction ?? null; }
 
-  // Lead & walk-in 4 outlet, Phone + Repair + CC sahaja (HQ & Others diasingkan)
+  // Lead & walk-in company, Phone + Repair + CC sahaja. Lead HQ masuk Total company (keputusan Hafiz 22 Nov 2026):
+  // Online Postage masuk Phone, Buyback masuk CC; outlet tak berubah. lead4 = 4 outlet sahaja (halaman Sumber, KPI outlet). Others diasingkan.
   function leadMonth(ds, y, m) {
     const rows = (ds.leadDetail || []).filter(inMonth(y, m));
     const o = { days: rows.length, lead: {}, walkin: {}, outlets: {}, others: { lead: null, walkin: null }, hq: { online: null, buyback: null } };
@@ -73,6 +74,9 @@
       if (r.HQ) { add(o.hq, 'online', r.HQ.lead[0]); add(o.hq, 'buyback', r.HQ.lead[1]); }
     }
     const tot = src => CATS.every(c => src[c] == null) ? null : CATS.reduce((a, c) => a + (src[c] || 0), 0);
+    o.lead4 = tot(o.lead);
+    if (o.hq.online != null) o.lead.phone = (o.lead.phone || 0) + o.hq.online;
+    if (o.hq.buyback != null) o.lead.cc = (o.lead.cc || 0) + o.hq.buyback;
     o.lead.total = tot(o.lead); o.walkin.total = tot(o.walkin);
     for (const x of OUT) { o.outlets[x].lead.total = tot(o.outlets[x].lead); o.outlets[x].walkin.total = tot(o.outlets[x].walkin); }
     for (const kind of ['lead', 'walkin']) for (const c of CATS) if (o[kind][c] === undefined) o[kind][c] = null;
@@ -141,10 +145,10 @@
       { id: 'location', label: 'Location clicks (4 outlet)', target: OUT.reduce((a, x) => a + T.outlet[x].location, 0), actual: ltSum(lt, 'loc_'), prev: ltSum(plt, 'loc_'), pace: cp },
     ]);
     G('leads', '8. Leads & Walk-in', [
-      { id: 'leads', label: 'Leads (4 outlet)', target: plan ? plan.company.lead.total : null, actual: L.lead.total, prev: PL.lead.total, pace: leadPace(ds, y, m, 'lead') },
+      { id: 'leads', label: 'Leads (4 outlet + HQ)', target: plan ? plan.company.lead.total : null, actual: L.lead.total, prev: PL.lead.total, pace: leadPace(ds, y, m, 'lead') },
       { id: 'walkin', label: 'Walk-in (4 outlet)', target: plan ? plan.company.walkin.total : null, actual: L.walkin.total, prev: PL.walkin.total, pace: leadPace(ds, y, m, 'walkin') },
       { id: 'conversion', label: 'Conversion (Walk-in ÷ Leads)', target: T.conversion, actual: l2w(L.lead.total, L.walkin.total), prev: l2w(PL.lead.total, PL.walkin.total), unit: '%' },
-    ], 'Leads & Walk-in ikut Plan Sales (Kliki Marketing Brief). Phone + Repair + CC sahaja.');
+    ], 'Leads & Walk-in ikut Plan Sales (Kliki Marketing Brief). Phone + Repair + CC sahaja; Lead termasuk HQ (Online Postage dalam Phone, Buyback dalam CC).');
 
     const all = groups.flatMap(g => g.rows);
     const count = lv => all.filter(r => r.level === lv).length;
@@ -261,7 +265,7 @@
         per[x].walkPerAll = per[x].all ? 100 * (walk || 0) / per[x].all : null;
       }
       const T2 = k => OUT.every(x => per[x][k] == null) ? null : OUT.reduce((a, x) => a + (per[x][k] || 0), 0);
-      const total = { ltWa: T2('ltWa'), meta: T2('meta'), gbp: T2('gbp'), wa: T2('wa'), lead: L.lead.total, walk: L.walkin.total, call: T2('call'), dir: T2('dir'), all: T2('all') };
+      const total = { ltWa: T2('ltWa'), meta: T2('meta'), gbp: T2('gbp'), wa: T2('wa'), lead: L.lead4, walk: L.walkin.total, call: T2('call'), dir: T2('dir'), all: T2('all') };
       total.leadPerClick = total.wa ? 100 * (total.lead || 0) / total.wa : null;
       total.walkPerClick = total.wa ? 100 * (total.walk || 0) / total.wa : null;
       total.walkPerAll = total.all ? 100 * (total.walk || 0) / total.all : null;
@@ -332,7 +336,7 @@
         const a = OUT.filter(x => !cells[x].na && cells[x].actual != null);
         const tgt = OUT.filter(x => !cells[x].na).reduce((s, x) => s + (cells[x].target || 0), 0);
         if (a.length) total = kpiRow({ actual: a.reduce((s, x) => s + cells[x].actual, 0), target: k === 'leads' && plan ? plan.company.lead.total : k === 'walkin' && plan ? plan.company.walkin.total : tgt, pace: cells[a[0]].pace });
-      } else if (k === 'conversion') total = kpiRow({ actual: l2w(L.lead.total, L.walkin.total), target: T.conversion, unit: '%' });
+      } else if (k === 'conversion') total = kpiRow({ actual: l2w(L.lead4, L.walkin.total), target: T.conversion, unit: '%' });
       return { k, label, cells, total };
     });
     const score = Object.fromEntries(OUT.map(x => { const cs = rows.map(r => r.cells[x]).filter(c => !c.na); return [x, { hit: cs.filter(c => c.level === 'good').length, of: cs.length }]; }));

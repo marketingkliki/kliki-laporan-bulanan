@@ -26,7 +26,7 @@ Semua sheet di atas mesti dikongsi **Anyone with the link → Viewer**. Tracker 
 
 ## Peraturan kiraan (sama dengan laporan)
 
-- Lead & walk-in: **Phone + Repair + CC** sahaja, 4 outlet, ikut Plan Sales (Kliki Marketing Brief; `targets.leadPlan` dalam `js/config.js`, angka total outlet ikut brief). HQ (Online Postage, Buyback) dan Others diasingkan, tidak masuk Total.
+- Lead & walk-in: **Phone + Repair + CC** sahaja, ikut Plan Sales (Kliki Marketing Brief; `targets.leadPlan` dalam `js/config.js`, angka total outlet ikut brief). **Lead HQ masuk Total company** (keputusan Hafiz 22 Nov 2026): `hq ONLINE POSTAGE LEAD` masuk Lead Phone, `hq BUYBACK LEAD` masuk Lead CC; HQ tiada walk-in. Halaman outlet, KPI outlet dan halaman Sumber (klik → lead) kekal 4 outlet (`leadMonth().lead4`). Others diasingkan, tidak masuk Total.
 - Bahagian Lead/Walk-in tidak dicampur dengan content atau view.
 - Warna Ach: ≥100% hijau, 80–99% kuning, <80% merah, ikut nilai dibundar (1 titik perpuluhan). Bulan berjalan: warna ikut kadar hari (hari operasi outlet untuk lead/walk-in), tanpa pengecualian "sedang naik".
 - MoM: % untuk kiraan, **pt** untuk CTR/conversion, beza mutlak untuk net follower. ▲▼ hijau = baik; lost follower / lost subscriber / kos: turun = hijau. Lead-to-walk-in tidak diwarnakan.
