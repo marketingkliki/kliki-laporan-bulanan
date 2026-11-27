@@ -408,7 +408,26 @@
     return { worst, best, movers };
   }
 
-  const API = { OUT, CATS, CAT_LABEL, isLive, calPace, levelOf, change, kpiRow, leadMonth, scorecard, leadCompany, leadOutlets, monthly, sources, adsMonth, content, outletKpi, platform, ads, findings, ctrProfile, ctrAction, funnelOf };
+  // Lead & walk-in outlet: actual vs sepatutnya setakat hari data terakhir (day to date), surplus / deficit.
+  // sepatutnya = Plan outlet × hari operasi dah lepas ÷ hari operasi sebulan (bulan tutup: Plan penuh). 4 outlet, tanpa HQ.
+  function leadOutletPace(ds, y, m) {
+    const L = leadMonth(ds, y, m), plan = KD.leadPlan(y, m), prog = KD.leadProgress(ds, y, m), live = isLive(y, m);
+    const outlets = OUT.map(x => {
+      const p = prog.outlets[x], pace = live ? p.pace : 1, o = L.outlets[x];
+      const cell = (kind, c) => {
+        const target = plan ? plan.outlets[x][kind][c] || null : null;
+        const actual = o[kind][c] ?? null;
+        const expected = target == null || !prog.day ? null : Math.round(target * pace);
+        const diff = expected == null ? null : (actual || 0) - expected;
+        const level = diff == null ? 'na' : diff >= 0 ? 'good' : levelOf(expected ? 100 * (actual || 0) / expected : null);
+        return { actual, target, expected, diff, level, na: x === 'PDG' && c === 'repair' };
+      };
+      return { x, done: live ? p.done : p.total, total: p.total, rows: [...CATS, 'total'].map(c => ({ id: c, label: c === 'total' ? 'Total' : CAT_LABEL[c], lead: cell('lead', c), walkin: cell('walkin', c) })) };
+    });
+    return { live, lastDay: prog.day, noTarget: !plan, outlets };
+  }
+
+  const API = { leadOutletPace, OUT, CATS, CAT_LABEL, isLive, calPace, levelOf, change, kpiRow, leadMonth, scorecard, leadCompany, leadOutlets, monthly, sources, adsMonth, content, outletKpi, platform, ads, findings, ctrProfile, ctrAction, funnelOf };
   root.KR = API;
   if (typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

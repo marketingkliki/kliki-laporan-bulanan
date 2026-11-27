@@ -159,6 +159,25 @@
   }
   const head = (y, m, sub) => `<div class="page-h"><div><h2>${monLabel(y, m)}</h2><p>${sub || periodNote(y, m)}</p></div>${legend()}</div>`;
 
+  // Ringkasan: lead & walk-in outlet ikut kategori, actual vs sepatutnya setakat hari ini (surplus / deficit)
+  function outletPaceBlock(y, m) {
+    const op = KR.leadOutletPace(state.ds, y, m);
+    if (op.noTarget || !op.lastDay) return '';
+    const h0 = sec(op.live ? `Lead & Walk-in outlet: setakat ${op.lastDay} ${MON[m - 1]}` : `Lead & Walk-in outlet: ${monLabel(y, m)}`, op.live ? 'Actual vs sepatutnya (Plan × hari operasi dah lepas) · + surplus, − deficit' : 'Bulan penuh: actual vs Plan · + surplus, − deficit');
+    const sd = c => c.na ? '<span class="mute">N/A</span>' : c.diff == null ? '<span class="mute">-</span>' : `<span class="sd ${c.level}">${c.diff >= 0 ? '+' : '−'}${N(Math.abs(c.diff))}</span>`;
+    const av = c => c.na ? '<span class="mute">N/A</span>' : N(c.actual ?? 0);
+    const ex = c => c.na ? '' : N(c.expected);
+    const rows = [];
+    for (const o of op.outlets) {
+      const t = o.rows.find(r => r.id === 'total');
+      const word = c => c.diff == null ? '' : c.diff >= 0 ? 'Surplus' : 'Deficit';
+      rows.push(`<tr class="grp"><td colspan="7">${ONAME[o.x]} <span class="grp-n">· hari operasi ${o.done}/${o.total} · Lead ${word(t.lead)} ${sd(t.lead)} · Walk-in ${word(t.walkin)} ${sd(t.walkin)}</span></td></tr>`);
+      for (const r of o.rows) rows.push(tr([r.label, av(r.lead), ex(r.lead), sd(r.lead), av(r.walkin), ex(r.walkin), sd(r.walkin)], r.id === 'total' ? 'tot' : ''));
+    }
+    const col = op.live ? 'Sepatutnya' : 'Plan';
+    return h0 + table(['Kategori', 'Lead', col, '+ / −', 'Walk-in', col, '+ / −'], rows, { cls: 'dense' });
+  }
+
   // ================= 1. RINGKASAN =================
   async function vRingkasan(key) {
     const d = await monthData(key), { y, m, sc } = d, lc = KR.leadCompany(state.ds, y, m), f = KR.findings(sc);
@@ -171,6 +190,7 @@
     h += `<div class="grid3">${stat('WhatsApp lead', N(lead.actual), { level: lead.level, pill: pill(lead), bar: bar(lead), sub: `Plan <b>${N(lead.target)}</b> · ${gap(lead)}` })}
       ${stat('Walk-in', N(walk.actual), { level: walk.level, pill: pill(walk), bar: bar(walk), sub: `Plan <b>${N(walk.target)}</b> · ${gap(walk)}` })}
       ${stat('Conversion (walk-in ÷ lead)', P(conv.actual), { level: conv.level, pill: pill(conv), sub: `Target <b>40%</b> · ${MON[d.pm - 1]} ${P(lc.convPrev)} · ${MON[m - 1]} ${y - 1} ${P(lc.convLY)}` })}</div>`;
+    h += outletPaceBlock(y, m);
     const Y = lc.ytd;
     if (Y.cur) {
       h += sec(`Year to Month: Jan - ${MON[m - 1]} ${y}`, `lawan Jan - ${MON[m - 1]} ${y - 1}`);

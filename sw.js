@@ -1,7 +1,7 @@
 // Service worker: simpan app shell untuk buka laju & offline. Data Google Sheet sentiasa dari network.
 // Prefix 'kliki-lap-' supaya tidak memadam cache KLIKI Marketing Dashboard (origin klikidotmy.github.io sama)
-const CACHE = 'kliki-lap-shell-v5';
-const SHELL = ['./', 'index.html', 'styles.css?v=64', 'js/config.js?v=64', 'js/data.js?v=64', 'js/report.js?v=64', 'js/app.js?v=64', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo-white.png'];
+const CACHE = 'kliki-lap-shell-v6';
+const SHELL = ['./', 'index.html', 'styles.css?v=65', 'js/config.js?v=65', 'js/data.js?v=65', 'js/report.js?v=65', 'js/app.js?v=65', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo-white.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kliki-lap-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
