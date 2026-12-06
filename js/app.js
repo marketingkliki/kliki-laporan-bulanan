@@ -425,7 +425,7 @@
     const [y, m] = parseKey(key), a = KR.ads(state.ds, y, m), c = a.cur;
     let h = head(y, m, `${periodNote(y, m)} · tanpa angka RM (spend & kos kekal dalam laporan bulanan)`);
     if (!a.loaded) return h + `<div class="warn-box">Sheet "KLIKI Iklan Mirror (untuk Dashboard, tanpa RM)" belum boleh dibaca. Buka sheet itu dan klik "Allow access" pada sel A1 dan K1 (IMPORTRANGE), kemudian muat semula.</div>`;
-    h += sec(`Meta Ads (CTWA), ${monLabel(y, m)}`, 'Tracker Meta Ads tab Prestasi');
+    h += sec(`Meta Ads (CTWA), ${monLabel(y, m)}`, 'Meta Ads API / Tracker Meta Ads');
     if (!c.hasMeta) h += `<p class="mute">Tiada baris Meta Ads untuk bulan ini.</p>`;
     else {
       h += `<div class="grid4">${stat('Chat dimulakan', N(c.metaChat.total), { sub: 'messaging conversations started' })}${stat('Kontak baru', N(c.metaNew.total))}${stat('Link click', N(c.metaLink.total))}${stat('Impressions', N(c.metaImpr.total), { sub: `Reach ${N(c.metaReach.total)} (jumlah ad set)` })}</div>`;
@@ -489,7 +489,7 @@
   // ---------- info ----------
   function fillInfo() {
     const ds = state.ds; if (!ds) return;
-    const names = { tiktok: 'Tiktok', facebook: 'Facebook', instagram: 'Instagram', youtube: 'Youtube', threads: 'Threads', telegram: 'Telegram', supply: 'Supply Video V2', beforeAfter: 'Before/After', customer: 'Customer', leadDetail: 'Lead Walk-in Mirror (masterFRONT)', linktree: 'LINKTREE', ads: 'Iklan Mirror (Meta + Google, tanpa RM)' };
+    const names = { tiktok: 'Tiktok', facebook: 'Facebook', instagram: 'Instagram', youtube: 'Youtube', threads: 'Threads', telegram: 'Telegram', supply: 'Supply Video V2', beforeAfter: 'Before/After', customer: 'Customer', leadDetail: 'Lead Walk-in Mirror (masterFRONT)', linktree: 'LINKTREE', ads: 'Iklan Mirror (Meta + Google, tanpa RM)', metaApi: 'Meta Ads API (data/meta-ads.json)' };
     const li = Object.entries(names).map(([k, n]) => { const s = ds.sources[k]; if (!s) return ''; return `<li><span class="${s.ok ? 'ok' : 'no'}">${s.ok ? '●' : '✕'}</span> ${n}: ${s.ok ? s.rows + ' baris' : esc(s.error)}</li>`; }).join('');
     $('#info-body').innerHTML = `<ul class="health">${li}</ul><p class="health">Dimuat ${new Date(ds.loadedAt).toLocaleString('ms-MY')}. Data dibaca terus dari Google Sheet setiap kali app dibuka.</p>
       <p class="health">Warna Ach: ≥100% hijau, 80 - 99% kuning, bawah 80% merah (nilai dibundar). Bulan berjalan: warna ikut kadar hari operasi (garis menegak pada bar). ▲▼ hijau = baik, merah = buruk; lost follower / subscriber turun = hijau.</p>`;

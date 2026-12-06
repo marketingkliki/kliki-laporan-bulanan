@@ -1,0 +1,189 @@
+{
+ "_nota": "Data Meta Ads (CTWA) ditarik terus dari Meta Ads API (akaun KLIKI Marketing Ads) oleh Claude, tanpa angka RM. Bulan yang ada di sini menggantikan baris bulan sama dari KLIKI Iklan Mirror. Dikemas kini setiap bulan oleh jadual laporan (5hb).",
+ "dikemaskini": "2026-12-06",
+ "bulan": [
+  "2026-11"
+ ],
+ "rows": [
+  {
+   "bulan": "2026-11",
+   "outlet": "KUL",
+   "kategori": "Trade-in / Buyback",
+   "kempen": "CTWA | Trade-in Buyback | Nov26",
+   "adSet": "KLL | TIB | 15km",
+   "impressions": 46138,
+   "reach": 20510,
+   "linkClick": 334,
+   "chat": 141,
+   "newContact": 139
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "AOR",
+   "kategori": "Trade-in / Buyback",
+   "kempen": "CTWA | Trade-in Buyback | Nov26",
+   "adSet": "AS | TIB | 12km",
+   "impressions": 41043,
+   "reach": 17009,
+   "linkClick": 337,
+   "chat": 131,
+   "newContact": 126
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "SP",
+   "kategori": "Trade-in / Buyback",
+   "kempen": "CTWA | Trade-in Buyback | Nov26",
+   "adSet": "SP | TIB | 12km",
+   "impressions": 37563,
+   "reach": 16554,
+   "linkClick": 262,
+   "chat": 111,
+   "newContact": 108
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "PDG",
+   "kategori": "Trade-in / Buyback",
+   "kempen": "CTWA | Trade-in Buyback | Nov26",
+   "adSet": "PDG | TIB | 12km",
+   "impressions": 37334,
+   "reach": 15345,
+   "linkClick": 269,
+   "chat": 91,
+   "newContact": 91
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "KUL",
+   "kategori": "Beli Phone",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "KLL | Beli Phone",
+   "impressions": 3839,
+   "reach": 2327,
+   "linkClick": 38,
+   "chat": 14,
+   "newContact": 14
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "AOR",
+   "kategori": "Trade-in",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "AS | Trade-in",
+   "impressions": 2597,
+   "reach": 1867,
+   "linkClick": 22,
+   "chat": 12,
+   "newContact": 12
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "KUL",
+   "kategori": "Trade-in",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "KLL | Trade-in",
+   "impressions": 2547,
+   "reach": 1682,
+   "linkClick": 26,
+   "chat": 8,
+   "newContact": 8
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "PDG",
+   "kategori": "Beli Phone",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "PDG | Beli Phone",
+   "impressions": 3042,
+   "reach": 2097,
+   "linkClick": 15,
+   "chat": 5,
+   "newContact": 5
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "SP",
+   "kategori": "Trade-in",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "SP | Trade-in",
+   "impressions": 2251,
+   "reach": 1326,
+   "linkClick": 16,
+   "chat": 5,
+   "newContact": 5
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "AOR",
+   "kategori": "Repair",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "AS | Repair",
+   "impressions": 3256,
+   "reach": 2367,
+   "linkClick": 10,
+   "chat": 4,
+   "newContact": 4
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "PDG",
+   "kategori": "Trade-in",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "PDG | Trade-in",
+   "impressions": 2808,
+   "reach": 1760,
+   "linkClick": 19,
+   "chat": 4,
+   "newContact": 4
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "SP",
+   "kategori": "Beli Phone",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "SP | Beli Phone",
+   "impressions": 2558,
+   "reach": 1537,
+   "linkClick": 14,
+   "chat": 3,
+   "newContact": 3
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "SP",
+   "kategori": "Repair",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "SP | Repair",
+   "impressions": 1878,
+   "reach": 1203,
+   "linkClick": 16,
+   "chat": 2,
+   "newContact": 2
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "KUL",
+   "kategori": "Repair",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "KLL | Repair",
+   "impressions": 2212,
+   "reach": 1353,
+   "linkClick": 5,
+   "chat": 1,
+   "newContact": 1
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "AOR",
+   "kategori": "Beli Phone",
+   "kempen": "CTWA Fasa Uji Okt 2026 - Semua Outlet",
+   "adSet": "AS | Beli Phone",
+   "impressions": 1365,
+   "reach": 998,
+   "linkClick": 7,
+   "chat": 1,
+   "newContact": 1
+  }
+ ]
+}
