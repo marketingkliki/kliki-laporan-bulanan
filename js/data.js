@@ -235,6 +235,17 @@
       }
       onProgress && onProgress(++done, tasks.length);
     }));
+    // Meta Ads dari connector (data/meta-ads.json, tanpa RM): bulan yang ada di fail ini menggantikan baris Iklan Mirror.
+    try {
+      const res = await fetch('data/meta-ads.json', { cache: 'no-store' });
+      if (res.ok) {
+        const J = await res.json(), months = new Set(J.bulan || []);
+        const rows = (J.rows || []).map(r => ({ key: r.bulan, outlet: r.outlet, kategori: r.kategori, impressions: num(r.impressions), reach: num(r.reach), linkClick: num(r.linkClick), chat: num(r.chat), newContact: num(r.newContact) }));
+        if (!ds.ads) ds.ads = { meta: [], google: [] };
+        ds.ads.meta = ds.ads.meta.filter(r => !months.has(r.key)).concat(rows);
+        ds.sources.metaApi = { ok: true, rows: rows.length, note: 'Meta Ads API ' + [...months].join(', ') };
+      }
+    } catch (e) { ds.sources.metaApi = { ok: false, error: e.message }; }
     // Mirror masterFRONT ada: jumlah lead/walk-in diambil dari pecahan kategori (sumber sama yang outlet isi)
     if (ds.leadDetail && ds.leadDetail.length) {
       ds.leads = totalsFromDetail(ds.leadDetail, 'lead');
