@@ -22,6 +22,7 @@ Rujukan cara kira: *Peta Sumber Data Laporan Bulanan.md* (Drive Hafiz), seksyen 
 | KLIKI Lead Walk-in Mirror (masterFRONT) | Lead & walk-in Phone/Repair/CC/Others ikut outlet, HQ |
 | KLIKI Iklan Mirror (tanpa RM) | IMPORTRANGE kolum bukan-RM dari Tracker Meta Ads (CTWA) & Tracker Google Ads (Raxbit) |
 | `data/meta-ads.json` (repo) | Meta Ads (CTWA) terus dari Meta Ads API, tanpa RM, mula Nov 2026. Bulan dalam fail ini menggantikan baris Meta bulan sama dari Iklan Mirror. Dikemas kini automatik oleh jadual laporan bulanan (5hb). |
+| `data/google-ads.json` (repo) | Google Ads + GBP dari report bulanan Raxbit (PDF), tanpa RM, mula Nov 2026. Bulan dalam fail ini menggantikan baris Google bulan sama dari Iklan Mirror. |
 
 Semua sheet di atas mesti dikongsi **Anyone with the link → Viewer**. Tracker iklan asal (ada RM) dan MASTER SHEET asal tidak dibaca terus kerana repo & site ini public.
 

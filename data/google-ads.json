@@ -1,0 +1,57 @@
+{
+ "_nota": "Data Google Ads + Google Business Profile dari report bulanan Raxbit (PDF), tanpa angka RM. Bulan di sini menggantikan baris Google bulan sama dari KLIKI Iklan Mirror. GBP ikut jadual 5 bulan Raxbit.",
+ "dikemaskini": "2026-12-07",
+ "bulan": [
+  "2026-11"
+ ],
+ "rows": [
+  {
+   "bulan": "2026-11",
+   "outlet": "KUL",
+   "impressions": 410,
+   "clicks": 6,
+   "adCalls": 0,
+   "adDirections": 0,
+   "gbpCalls": 138,
+   "gbpChat": 141,
+   "gbpDirections": 344,
+   "gbpWebsite": 3
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "SP",
+   "impressions": 35100,
+   "clicks": 841,
+   "adCalls": 61,
+   "adDirections": 253,
+   "gbpCalls": 76,
+   "gbpChat": 62,
+   "gbpDirections": 400,
+   "gbpWebsite": 15
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "AOR",
+   "impressions": 23200,
+   "clicks": 625,
+   "adCalls": 48,
+   "adDirections": 202,
+   "gbpCalls": 78,
+   "gbpChat": 69,
+   "gbpDirections": 304,
+   "gbpWebsite": 12
+  },
+  {
+   "bulan": "2026-11",
+   "outlet": "PDG",
+   "impressions": 2070,
+   "clicks": 90,
+   "adCalls": 4,
+   "adDirections": 27,
+   "gbpCalls": 32,
+   "gbpChat": 30,
+   "gbpDirections": 186,
+   "gbpWebsite": 3
+  }
+ ]
+}
