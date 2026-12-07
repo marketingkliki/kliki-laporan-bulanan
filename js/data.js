@@ -246,6 +246,17 @@
         ds.sources.metaApi = { ok: true, rows: rows.length, note: 'Meta Ads API ' + [...months].join(', ') };
       }
     } catch (e) { ds.sources.metaApi = { ok: false, error: e.message }; }
+    // Google Ads + GBP dari report Raxbit (data/google-ads.json, tanpa RM): bulan yang ada menggantikan baris Iklan Mirror.
+    try {
+      const res = await fetch('data/google-ads.json', { cache: 'no-store' });
+      if (res.ok) {
+        const J = await res.json(), months = new Set(J.bulan || []);
+        const rows = (J.rows || []).map(r => ({ key: r.bulan, outlet: r.outlet, impressions: num(r.impressions), clicks: num(r.clicks), adCalls: num(r.adCalls), adDirections: num(r.adDirections), gbpCalls: num(r.gbpCalls), gbpChat: num(r.gbpChat), gbpDirections: num(r.gbpDirections), gbpWebsite: num(r.gbpWebsite) }));
+        if (!ds.ads) ds.ads = { meta: [], google: [] };
+        ds.ads.google = ds.ads.google.filter(r => !months.has(r.key)).concat(rows);
+        ds.sources.googleRaxbit = { ok: true, rows: rows.length, note: 'Report Raxbit ' + [...months].join(', ') };
+      }
+    } catch (e) { ds.sources.googleRaxbit = { ok: false, error: e.message }; }
     // Mirror masterFRONT ada: jumlah lead/walk-in diambil dari pecahan kategori (sumber sama yang outlet isi)
     if (ds.leadDetail && ds.leadDetail.length) {
       ds.leads = totalsFromDetail(ds.leadDetail, 'lead');
