@@ -340,7 +340,7 @@
     h += sec('Achievement lawan target');
     h += achChart(sc.groups.slice(0, 3).flatMap(g => g.rows).filter(r => r.ach != null));
     h += sec('Ikut Funnel', 'TOFU = Educational + Trend · MOFU = POV Customer + Review · BOFU = Promo');
-    const fbar = k => `<div class="fbar"><span>${k === 'pctPosts' ? '% Post' : '% View'}</span><div>${ct.funnel.map((f, i) => `<i class="f${i}" style="width:${(f[k] || 0).toFixed(2)}%">${(f[k] || 0) >= 12 ? `${f.k} ${P(f[k])}` : ''}</i>`).join('')}</div></div>`;
+    const fbar = k => `<div class="fbar"><span>${k === 'pctPosts' ? '% Post' : '% View'}</span><div>${ct.funnel.map((f, i) => `<i class="f${i}${(f[k] || 0) < 18 ? ' n18' : ''}${(f[k] || 0) < 32 ? ' n32' : ''}" style="width:${(f[k] || 0).toFixed(2)}%">${(f[k] || 0) >= 12 ? `${f.k} <span>${P(f[k])}</span>` : ''}</i>`).join('')}</div></div>`;
     h += fbar('pctPosts') + fbar('pctViews');
     h += table(['Funnel', 'Post', '% post', 'View', 'Purata view', '% view'], [...ct.funnel.map(f => tr([f.k, N(f.posts), P(f.pctPosts), N(f.views), N(f.avg), P(f.pctViews)])), tr(['Total', N(ct.total), '100.0%', N(ct.views), N(ct.avg), '100.0%'], 'tot')]);
     // Content View (halaman 12)

@@ -214,3 +214,16 @@ ul.health li { padding: 3px 0; }
 /* Ringkasan: surplus / deficit outlet */
 .sd { font-weight: 700; } .sd.good { color: var(--g-tx); } .sd.warn { color: var(--y-tx); } .sd.bad { color: var(--r-tx); }
 .t tr.grp .grp-n { font-weight: 500; color: var(--ink); font-size: 11.5px; }
+
+/* Telefon: nama bahagian dah ada pada tab aktif, jadi tajuk disorok (masih dibaca screen reader) supaya bar atas muat */
+@media (max-width: 480px) {
+  .top .ttl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .controls { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+  .controls select { flex: 0 1 150px; min-width: 0; }
+  /* label bar funnel yang tak muat disorok; angka penuh ada dalam jadual bawahnya */
+  .fbar i.n32 span { display: none; } .fbar i.n18 { font-size: 0; }
+}
+@media (max-width: 345px) {
+  .controls { gap: 0; }
+  .controls select { padding: 8px 4px 8px 8px; }
+}
