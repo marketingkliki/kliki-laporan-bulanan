@@ -416,7 +416,7 @@
     let h = `<div class="grid2">${DEF.map(([f, label]) => `<div class="card"><h4>${label}</h4>${lineChart([{ name: String(y), values: cut(M.cur.map(r => get(r, f))) }, ...(ly ? [{ name: String(y - 1), values: M.ly.map(r => get(r, f)) }] : [])], { hl: m, h: 160, cols: 2, pct: /ctr/i.test(f), aria: label })}</div>`).join('')}</div>`;
     h += table(['Metrik', ...MON.slice(0, m)], DEF.map(([f, label]) => tr([label, ...M.cur.slice(0, m).map(r => { const v = get(r, f); return /ctr/i.test(f) ? P(v, 2) : N(v); })])), { cls: 'dense wide' });
     if (k === 'threads' || k === 'telegram') h += noteP('Data tab ' + (k === 'threads' ? 'Threads' : 'Telegram') + ' bermula 1 Okt 2026, jadi tiada perbandingan tahun lepas.');
-    if (k === 'linktree') h += noteP('Tab LINKTREE disimpan untuk tahun ' + CFG.linktree.year + ' sahaja.');
+    if (k === 'linktree') h += noteP('Data tab LINKTREE bermula Mac ' + CFG.linktree.year + '.');
     return h;
   }
 

@@ -45,7 +45,7 @@
   }
 
   // ---------- nilai asas bulan ----------
-  function linktree(ds, y, m) { return ds.linktree && y === CFG.linktree.year && ds.linktree[m] ? ds.linktree[m] : null; }
+  function linktree(ds, y, m) { return (ds.linktree || {})[KD.ym(y, m)] || null; }
   function ltSum(lt, prefix) { if (!lt || !OUT.some(x => lt[prefix + x] != null)) return null; return OUT.reduce((a, x) => a + (lt[prefix + x] || 0), 0); }
   // CTR Profile → Linktree = Linktree total view ÷ TikTok profile visit (tab Tiktok, dulu "Tiktok Insight"; bukan tab LINKTREE) × 100
   function ctrProfile(ds, y, m) {
