@@ -9,7 +9,7 @@ Rujukan cara kira: *Peta Sumber Data Laporan Bulanan.md* (Drive Hafiz), seksyen 
 | Kumpulan | Tab | Halaman laporan |
 |---|---|---|
 | Bulan ini | Ringkasan · Scorecard KPI (33 KPI) | Kulit/YTD, Ringkasan Eksekutif, Scorecard |
-| Lead & Walk-in | Company & Q4 · Outlet · Trend · Sumber | Overview + Kumulatif Q4, KPI Outlet, Perbandingan outlet, Trend, Sumber klik |
+| Lead & Walk-in | Company & Suku Tahun · Outlet · Trend · Sumber | Overview + Kumulatif suku tahun, KPI Outlet, Perbandingan outlet, Trend, Sumber klik |
 | Content & Platform | Content · Platform & Traffic · Iklan | Content Output/View/Outlet, Platform, Trend platform, Iklan |
 | Drill-down | Setiap outlet · Dapatan | Halaman outlet, Key Finding |
 

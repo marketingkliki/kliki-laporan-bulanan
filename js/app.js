@@ -7,11 +7,11 @@
   const MONF = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
   const CACHE_KEY = 'kliki-lap-v1'; // asing dari KLIKI Marketing Dashboard (origin sama)
   const TABS = ['ringkasan', 'scorecard', 'lead', 'outlet', 'trend', 'sumber', 'content', 'platform', 'iklan', 'drill', 'dapatan'];
-  const TITLES = { ringkasan: 'Ringkasan', scorecard: 'Scorecard KPI Marketing', lead: 'Lead & Walk-in: Company & Q4', outlet: 'Lead & Walk-in: Outlet', trend: 'Trend: View ke Walk-in', sumber: 'Sumber: Klik ke Lead ke Walk-in', content: 'Content', platform: 'Platform & Traffic', iklan: 'Iklan berbayar', drill: 'Outlet', dapatan: 'Dapatan' };
+  const TITLES = { ringkasan: 'Ringkasan', scorecard: 'Scorecard KPI Marketing', lead: 'Lead & Walk-in: Company & Suku Tahun', outlet: 'Lead & Walk-in: Outlet', trend: 'Trend: View ke Walk-in', sumber: 'Sumber: Klik ke Lead ke Walk-in', content: 'Content', platform: 'Platform & Traffic', iklan: 'Iklan berbayar', drill: 'Outlet', dapatan: 'Dapatan' };
   const SRC = {
     ringkasan: 'REPORT CONTENT DATA, CONTENT SUBMIT, Lead Walk-in Mirror, Kliki Marketing Brief',
     scorecard: 'REPORT CONTENT DATA, CONTENT SUBMIT, Lead Walk-in Mirror, Kemas Kini KPI Marketing',
-    lead: 'KLIKI Lead Walk-in Mirror (masterFRONT), Kliki Marketing Brief Oct-Dec 2026',
+    lead: 'KLIKI Lead Walk-in Mirror (masterFRONT), Kliki Marketing Brief (Okt-Dis 2026, Jan-Dis 2027)',
     outlet: 'CONTENT SUBMIT, REPORT CONTENT DATA (LINKTREE, panel pemarkahan), Lead Walk-in Mirror',
     trend: 'CONTENT SUBMIT (Tiktok), Lead Walk-in Mirror',
     sumber: 'Linktree (REPORT CONTENT DATA), Tracker Meta Ads & Google Ads (Iklan Mirror), Lead Walk-in Mirror',
@@ -20,7 +20,7 @@
     iklan: 'Tracker Meta Ads (CTWA) & Tracker Google Ads (Raxbit) melalui Iklan Mirror, tanpa RM',
     drill: 'Semua sumber, satu outlet', dapatan: 'Dikira dari Scorecard KPI bulan ini',
   };
-  const ONAME = { KUL: 'Kulim', AOR: 'Alor Setar', SP: 'Sungai Petani', PDG: 'Pendang', HQ: 'HQ' };
+  const ONAME = { get KUL() { return CFG.outletNames.KUL === 'Kelang Lama' ? 'Kelang Lama' : 'Kulim'; }, AOR: 'Alor Setar', SP: 'Sungai Petani', PDG: 'Pendang', HQ: 'HQ' };
 
   function localGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
   function localSet(k, v) { try { localStorage.setItem(k, v); } catch { /* disekat */ } }
@@ -269,7 +269,7 @@
     h += `<div class="grid4">${KR.OUT.map(x => `<button class="stat oc" data-outlet="${x}"><div class="st-top"><span class="lbl">${ONAME[x].toUpperCase()}</span></div><div class="num">${ok.score[x].hit} / ${ok.score[x].of}</div><div class="sub">KPI capai · ketik untuk butiran</div></button>`).join('')}</div>`;
     const cell = c => c.na ? '<span class="mute">N/A</span>' : c.actual == null ? '<span class="mute">-</span>' : `${c.unit === '%' ? P(c.actual) : `${N(c.actual)}/${N(c.target)}`} ${pill(c, 0)}`;
     h += table(['KPI', ...KR.OUT.map(x => ONAME[x]), 'Total'], ok.rows.map(r => tr([r.label, ...KR.OUT.map(x => cell(r.cells[x])), r.total ? cell(r.total) : '<span class="mute">-</span>'])), { cls: 'dense' });
-    h += noteP('Sasaran setiap outlet: RAW Phone 4, RAW Repair 2, Customer Image 52, Before/After 26, Google Review 30 (kumulatif, dari panel pemarkahan tab bulan), WhatsApp 1,500 dan Location 300 (klik Linktree), Conversion 40%. Pendang tiada repair: RAW Repair dan Before/After = N/A. Leads dan Walk-in ikut Plan Sales. Kulim = Kelang Lama.');
+    h += noteP('Sasaran setiap outlet: RAW Phone 4, RAW Repair 2, Customer Image 52, Before/After 26, Google Review 30 (kumulatif, dari panel pemarkahan tab bulan), WhatsApp 1,500 dan Location 300 (klik Linktree), Conversion 40%. Pendang tiada repair: RAW Repair dan Before/After = N/A. Leads dan Walk-in ikut Plan Sales. Sebelum 2027, Kulim = Kulim dan Kelang Lama.');
     h += sec('Perbandingan outlet: Lead dan Walk-in ikut kategori', 'Actual vs Plan');
     for (const o of lo) {
       h += `<h3 class="sub-h">${ONAME[o.x]}</h3>`;
@@ -500,6 +500,7 @@
   let renderSeq = 0;
   async function render() {
     const seq = ++renderSeq;
+    if (state.month) CFG.setTahun(parseKey(state.month)[0]); // nama outlet ikut tahun
     document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.tab === state.tab; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     const act = document.querySelector('#tabs button.active'); if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const title = state.tab === 'drill' ? `Outlet: ${ONAME[state.outlet]}` : TITLES[state.tab];
